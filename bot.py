@@ -2,23 +2,25 @@ import os
 import re
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 from telethon import TelegramClient, events
+from telethon.sessions import StringSession
+
 
 # --- CONFIGURATION (Set these in your hosting platform's Environment Variables) ---
 API_ID = int(os.environ.get("API_ID", 123456))          # Get from my.telegram.org
 API_HASH = os.environ.get("API_HASH", "your_api_hash")  # Get from my.telegram.org
-SESSION_NAME = "deal_bot_session"
+STRING_SESSION = os.environ.get("STRING_SESSION")
 
 # Channels to monitor (Use channel usernames like '@channelname' or numeric IDs like -100123456789)
-SOURCE_CHANNELS = ['@source_channel_1', '@source_channel_2'] 
+SOURCE_CHANNELS = ['-1001241952303', '-1001177637433'] 
 
 # Your destination channel where modified deals will be posted
-DESTINATION_CHANNEL = '@your_destination_channel'
+DESTINATION_CHANNEL = '-1006114854495'
 
 # Your Amazon Affiliate Tag
-AFFILIATE_TAG = 'yourtag-21'  # Replace with your actual affiliate tag
+AFFILIATE_TAG = 'lowestdeals09-21'  # Replace with your actual affiliate tag
 
 # Initialize the Telethon client
-client = TelegramClient(SESSION_NAME, API_ID, API_HASH)
+client = TelegramClient(StringSession(STRING_SESSION), API_ID, API_HASH)
 
 def convert_to_affiliate(url):
     """Replaces existing Amazon affiliate tags with your own, or adds yours."""
@@ -50,5 +52,21 @@ async def handler(event):
         await client.send_message(DESTINATION_CHANNEL, updated_text)
 
 print("Deal-bot is running and monitoring channels...")
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class HealthCheckHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"OK")
+    def log_message(self, format, *args):
+        pass
+
+threading.Thread(
+    target=lambda: HTTPServer(("0.0.0.0", int(os.environ.get("PORT", 10000))), HealthCheckHandler).serve_forever(),
+    daemon=True
+).start()
+
 client.start()
 client.run_until_disconnected()
