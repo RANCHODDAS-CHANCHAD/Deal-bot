@@ -11,7 +11,7 @@ API_HASH = os.environ.get("API_HASH", "your_api_hash")  # Get from my.telegram.o
 STRING_SESSION = os.environ.get("STRING_SESSION")
 
 # Channels to monitor (Use channel usernames like '@channelname' or numeric IDs like -100123456789)
-SOURCE_CHANNELS = ['-1001241952303', '-1001177637433'] 
+SOURCE_CHANNELS = ['-1001241952303','-1001177637433'] 
 
 # Your destination channel where modified deals will be posted
 DESTINATION_CHANNEL = '-1006114854495'
