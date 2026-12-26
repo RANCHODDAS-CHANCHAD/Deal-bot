@@ -61,7 +61,7 @@ class HealthCheckHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"OK")
         def do_HEAD(self):
-    def log_message(self, format, *args):
+        def log_message(self, format, *args):
         pass
 
 threading.Thread(
