@@ -61,8 +61,8 @@ class HealthCheckHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"OK")
         def do_HEAD(self):
-        def log_message(self, format, *args):
         pass
+        def log_message(self, format, *args):
 
 threading.Thread(
     target=lambda: HTTPServer(("0.0.0.0", int(os.environ.get("PORT", 10000))), HealthCheckHandler).serve_forever(),
