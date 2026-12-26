@@ -60,7 +60,7 @@ class HealthCheckHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"OK")
-        do_HEAD(self):
+        defdo_HEAD(self):
     def log_message(self, format, *args):
         pass
 
